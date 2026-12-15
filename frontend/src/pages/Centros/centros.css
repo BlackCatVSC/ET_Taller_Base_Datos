@@ -1,0 +1,62 @@
+.centros__cab { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.centros__cab .pagina__titulo { margin: 0; }
+
+.centros__filtros { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; padding: 14px 16px; }
+.centros__filtros input, .centros__filtros select {
+  padding: 9px 12px; border: 1px solid var(--borde); border-radius: 8px; background: var(--blanco); color: var(--texto);
+}
+.centros__filtros input { flex: 1; min-width: 200px; }
+.centros__filtros input:focus, .centros__filtros select:focus { outline: 2px solid var(--azul); border-color: var(--azul); }
+.centros__conteo { color: var(--gris); font-size: 0.88rem; margin-left: auto; }
+
+.centros__grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.centro {
+  text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 8px; font: inherit; color: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.centro:hover { border-color: var(--naranjo); box-shadow: 0 4px 14px rgba(11, 60, 116, 0.12); }
+.centro:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.centro__arriba { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--azul); }
+.centro small { color: var(--gris); }
+.centro__datos { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--texto); margin-top: 4px; }
+
+.medidor { height: 8px; background: #eef3f9; border-radius: 999px; overflow: hidden; }
+.medidor--grande { height: 14px; }
+.medidor__relleno { height: 100%; border-radius: 999px; transition: width 0.4s; }
+
+/* Detalle */
+.volver { color: var(--azul); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+.volver:hover { color: var(--naranjo-oscuro); }
+.detalle__fila { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; }
+.detalle__h { margin: 0 0 12px; color: var(--azul); font-size: 1.05rem; }
+.ficha { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+.ficha dt { color: var(--gris); font-size: 0.8rem; }
+.ficha dd { margin: 2px 0 0; font-weight: 600; }
+.detalle__grande { font-size: 2.2rem; font-weight: 700; color: var(--azul); margin: 0 0 8px; }
+.detalle__grande small { font-size: 0.9rem; font-weight: 400; color: var(--gris); }
+.detalle__nota { color: var(--texto); font-size: 0.92rem; }
+.celda-alerta { color: var(--naranjo-oscuro); font-weight: 700; }
+
+/* Reutilizados del dashboard (tabla, estados, botón, mensajes) se declaran aquí para no depender de la página Dashboard */
+.tabla-scroll { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.tabla th { text-align: left; color: var(--azul); background: var(--azul-claro); padding: 10px 12px; white-space: nowrap; }
+.tabla td { padding: 10px 12px; border-bottom: 1px solid var(--borde); }
+.estado { font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.estado--ok { background: var(--azul-claro); color: var(--azul); }
+.estado--advertencia { background: #fde3c4; color: #8a4b00; }
+.estado--sobredensidad { background: var(--naranjo); color: var(--blanco); }
+.estado--inactivo { background: #e7ebf0; color: var(--gris); }
+.origen {
+  display: inline-block; font-size: 0.72rem; color: var(--gris); background: #f1f5fa;
+  border-radius: 6px; padding: 2px 8px; font-family: Consolas, monospace; max-width: 100%; overflow-wrap: anywhere;
+}
+.boton-naranjo {
+  background: var(--naranjo); color: var(--blanco); border: 0; border-radius: 8px;
+  padding: 10px 16px; font-weight: 700; cursor: pointer;
+}
+.boton-naranjo:hover:not(:disabled) { background: var(--naranjo-oscuro); }
+.boton-naranjo:disabled { opacity: 0.6; cursor: wait; }
+.dash__mensaje { background: var(--azul-claro); color: var(--azul); padding: 8px 12px; border-radius: 6px; font-size: 0.9rem; }
+
+@media (max-width: 900px) { .detalle__fila { grid-template-columns: 1fr; } .ficha { grid-template-columns: 1fr; } }

@@ -1,0 +1,65 @@
+.dash { display: flex; flex-direction: column; gap: 20px; }
+.dash__cargando { color: var(--gris); }
+.dash__error { display: flex; gap: 12px; align-items: center; color: var(--error); }
+.dash__error button { margin-left: auto; }
+
+/* Tarjetas de resumen */
+.dash__tarjetas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.dash > *, .dash__fila > * { min-width: 0; }
+.stat { display: flex; flex-direction: column; gap: 6px; border-top: 4px solid var(--azul); }
+.stat--alerta { border-top-color: var(--naranjo); }
+.stat__titulo { color: var(--gris); font-size: 0.9rem; }
+.stat__valor { font-size: 2rem; color: var(--azul); line-height: 1.1; }
+.stat--alerta .stat__valor { color: var(--naranjo-oscuro); }
+
+.origen {
+  display: inline-block; font-size: 0.72rem; color: var(--gris); background: #f1f5fa;
+  border-radius: 6px; padding: 2px 8px; font-family: Consolas, monospace; align-self: flex-start; max-width: 100%; overflow-wrap: anywhere;
+}
+
+.dash__fila { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; }
+.bloque__cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.bloque__cab h3 { margin: 0 0 4px; color: var(--azul); font-size: 1.05rem; }
+
+/* Gráfico de barras (CSS puro) */
+.barras { display: flex; align-items: flex-end; gap: 10px; height: 200px; padding-top: 8px; }
+.barra-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; gap: 4px; }
+.barra-col__valor { font-size: 0.8rem; font-weight: 600; color: var(--texto); }
+.barra-col__fondo { flex: 1; width: 100%; max-width: 44px; background: #eef3f9; border-radius: 6px 6px 0 0; display: flex; align-items: flex-end; overflow: hidden; }
+.barra-col__relleno { width: 100%; border-radius: 6px 6px 0 0; transition: height 0.4s; }
+.barra-col__nombre { font-size: 0.68rem; color: var(--gris); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.leyenda { font-size: 0.78rem; color: var(--gris); margin: 12px 0 0; }
+.leyenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 10px; }
+.leyenda i:first-child { margin-left: 0; }
+
+/* Alertas */
+.alertas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.alerta { display: flex; gap: 12px; align-items: flex-start; }
+.alerta div { display: flex; flex-direction: column; gap: 2px; font-size: 0.92rem; }
+.alerta small { color: var(--gris); }
+.alerta__accion { color: var(--azul) !important; }
+.sev { font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; min-width: 64px; text-align: center; }
+.sev--alta { background: var(--naranjo); color: var(--blanco); }
+.sev--media { background: #fde3c4; color: #8a4b00; }
+.sev--baja { background: var(--azul-claro); color: var(--azul); }
+
+/* Tabla */
+.tabla-scroll { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.tabla th { text-align: left; color: var(--azul); background: var(--azul-claro); padding: 10px 12px; }
+.tabla td { padding: 10px 12px; border-bottom: 1px solid var(--borde); }
+.estado { font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+.estado--ok { background: var(--azul-claro); color: var(--azul); }
+.estado--advertencia { background: #fde3c4; color: #8a4b00; }
+.estado--sobredensidad { background: var(--naranjo); color: var(--blanco); }
+
+.boton-naranjo {
+  background: var(--naranjo); color: var(--blanco); border: 0; border-radius: 8px;
+  padding: 10px 16px; font-weight: 700; cursor: pointer;
+}
+.boton-naranjo:hover:not(:disabled) { background: var(--naranjo-oscuro); }
+.boton-naranjo:disabled { opacity: 0.6; cursor: wait; }
+.dash__mensaje { background: var(--azul-claro); color: var(--azul); padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; font-size: 0.9rem; }
+
+@media (max-width: 1100px) { .dash__tarjetas { grid-template-columns: repeat(2, 1fr); } .dash__fila { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .dash__tarjetas { grid-template-columns: 1fr; } }

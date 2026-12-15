@@ -1,0 +1,26 @@
+/* Paleta SIGMA-Aqua: blanco, naranjo y azul */
+:root {
+  --azul: #0b3c74;
+  --azul-oscuro: #072a52;
+  --azul-claro: #e8f0fa;
+  --naranjo: #f28c28;
+  --naranjo-oscuro: #d9741a;
+  --blanco: #ffffff;
+  --texto: #1b2a3a;
+  --gris: #6b7a8c;
+  --borde: #d5dde8;
+  --error: #c0392b;
+  --error-fondo: #fdecea;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; margin: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--texto);
+  background: var(--blanco);
+}
+
+button, input { font: inherit; }

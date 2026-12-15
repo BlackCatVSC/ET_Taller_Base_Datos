@@ -1,0 +1,31 @@
+.bit__form { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; border-top: 4px solid var(--naranjo); }
+.bit__form label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; font-weight: 600; color: var(--azul); }
+.bit__form input, .bit__form select, .bit__form textarea {
+  padding: 9px 10px; border: 1px solid var(--borde); border-radius: 8px; background: var(--blanco);
+  color: var(--texto); font-weight: 400; font-family: inherit; font-size: 0.95rem; width: 100%;
+}
+.bit__form input:focus, .bit__form select:focus, .bit__form textarea:focus { outline: 2px solid var(--azul); border-color: var(--azul); }
+.bit__form textarea { resize: vertical; }
+.bit__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.bit__detalles { border: 1px dashed var(--borde); border-radius: 10px; padding: 12px; margin: 0; }
+.bit__detalles legend { color: var(--naranjo-oscuro); font-weight: 700; font-size: 0.85rem; padding: 0 6px; }
+.bit__botones { display: flex; justify-content: flex-end; gap: 10px; }
+
+.bit__desc { margin: 2px 0; }
+.bit__det { margin: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.bit__det dt { color: var(--gris); font-size: 0.75rem; }
+.bit__det dd { margin: 0; font-weight: 600; font-size: 0.92rem; }
+.bit__acc { margin: 0; padding-left: 18px; color: var(--azul); font-size: 0.9rem; }
+.bit__tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.bit__tags span { background: var(--azul-claro); color: var(--azul); font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; }
+
+.bit__acciones { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.bit__link { background: none; border: 0; color: var(--azul); font-weight: 700; cursor: pointer; padding: 4px 2px; }
+.bit__link:hover { text-decoration: underline; }
+.bit__link--peligro { color: var(--error); }
+
+.bit__json summary { cursor: pointer; color: var(--gris); font-size: 0.82rem; }
+.bit__json pre {
+  background: #0f2742; color: #d6e6fa; padding: 12px; border-radius: 8px; overflow-x: auto;
+  font-size: 0.78rem; margin: 8px 0 0;
+}
