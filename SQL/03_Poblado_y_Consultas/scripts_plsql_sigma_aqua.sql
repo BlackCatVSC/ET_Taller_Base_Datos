@@ -1,27 +1,25 @@
-/*
-================================================================================
-          SIGMA-AQUA: DATOS DE PRUEBA (BDY1103)
-================================================================================
-Proyecto   : SIGMA-Aqua (Sistema Integrado de Gestion y Monitorizacion Acuicola)
-Asignatura : BDY1103 - Taller de Base de Datos (Duoc UC)
-Integrantes: Matias Jeldres, Ignacio Salazar, Luciano Garrido
-Motor BD   : Oracle Database 21c
-================================================================================
+-- ================================================================================
+--          SIGMA-AQUA: DATOS DE PRUEBA (BDY1103)
+--================================================================================
+--Proyecto   : SIGMA-Aqua (Sistema Integrado de Gestion y Monitorizacion Acuicola)
+--Asignatura : BDY1103 - Taller de Base de Datos (Duoc UC)
+--Integrantes: Matias Jeldres, Ignacio Salazar, Luciano Garrido
+--Motor BD   : Oracle Database 21c
+--================================================================================
 
-INSTRUCCIONES DE USO:
-1. Ejecuta primero 'DataModeler.sql' (crea las 31 tablas del esquema).
-2. Ejecuta este archivo para cargar los datos de prueba minimos.
-3. Luego puedes ejecutar los scripts PL/SQL:
-   - Cursor_Explicito.sql  : cursores anidados con parametros y bucles anidados
-   - BDY1102_A1~2.sql      : tipos compuestos (RECORD y VARRAY)
-   - BDY1102_A1~3.sql      : trigger de alerta sanitaria
-   - BDY1102_A1~5..sql     : registro de traslado (dinamico)
-   - BDY1102_A1~6.sql      : registro de traslado
+--INSTRUCCIONES DE USO:
+--1. Ejecuta primero 'DataModeler.sql' (crea las 31 tablas del esquema).
+--2. Ejecuta este archivo para cargar los datos de prueba minimos.
+--3. Luego puedes ejecutar los scripts PL/SQL:
+--   - Cursor_Explicito.sql  : cursores anidados con parametros y bucles anidados
+--   - BDY1102_A1~2.sql      : tipos compuestos (RECORD y VARRAY)
+--   - BDY1102_A1~3.sql      : trigger de alerta sanitaria
+--   - BDY1102_A1~5..sql     : registro de traslado (dinamico)
+--   - BDY1102_A1~6.sql      : registro de traslado
 
-================================================================================
-DATOS DE PRUEBA MINIMOS
-================================================================================
-*/
+--================================================================================
+--DATOS DE PRUEBA MINIMOS
+--================================================================================
 
 SET DEFINE OFF;
 
@@ -79,16 +77,16 @@ VALUES (TO_DATE('2026-04-01', 'YYYY-MM-DD'), 5000, 5000, 'ACTIVO', 4, 1);
 
 -- 5. Muestreos Biometricos (Pesos promedio en gramos)
 INSERT INTO MUESTREO (FECHA_MUES, PESO_PROMEDIO_MUES, CANTIDAD_MUESTRA_MUES, ID_LOTE)
-VALUES (TO_DATE('2026-08-20', 'YYYY-MM-DD'), 1850.50, 100, 1); -- Para Lote A
+VALUES (TO_DATE('2026-08-20', 'YYYY-MM-DD'), 1850.50, 100, 1);
 
 INSERT INTO MUESTREO (FECHA_MUES, PESO_PROMEDIO_MUES, CANTIDAD_MUESTRA_MUES, ID_LOTE)
-VALUES (TO_DATE('2026-08-22', 'YYYY-MM-DD'), 2100.00, 80, 2);  -- Para Lote B
+VALUES (TO_DATE('2026-08-22', 'YYYY-MM-DD'), 2100.00, 80, 2);
 
 INSERT INTO MUESTREO (FECHA_MUES, PESO_PROMEDIO_MUES, CANTIDAD_MUESTRA_MUES, ID_LOTE)
-VALUES (TO_DATE('2026-08-25', 'YYYY-MM-DD'), 1800.00, 120, 3); -- Para Lote C
+VALUES (TO_DATE('2026-08-25', 'YYYY-MM-DD'), 1800.00, 120, 3);
 
 INSERT INTO MUESTREO (FECHA_MUES, PESO_PROMEDIO_MUES, CANTIDAD_MUESTRA_MUES, ID_LOTE)
-VALUES (TO_DATE('2026-08-25', 'YYYY-MM-DD'), 1200.00, 50, 4);  -- Para Lote D
+VALUES (TO_DATE('2026-08-25', 'YYYY-MM-DD'), 1200.00, 50, 4);
 
 -- 6. Causas y Registros de Mortalidad
 INSERT INTO CAUSA_MORTALIDAD (NOMBRE_CAUSA, DESCRIPCION_CAUSA)
@@ -117,5 +115,3 @@ COMMIT;
 --   VALUES (SYSDATE, 'Brote de ISA confirmado', 'critica', 1, 1, 1);
 --   COMMIT;
 -- Al hacerlo, la ZONA_SANITARIA del lote pasara a 'CUARENTENA'.
-
-

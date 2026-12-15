@@ -45,7 +45,8 @@ const hoy = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
-const horaActual = () => new Date().getHours();
+// Hora de Chile, igual que el trigger (SYSTIMESTAMP AT TIME ZONE 'America/Santiago').
+const horaActual = () => Number(new Intl.DateTimeFormat('es-CL', { timeZone: 'America/Santiago', hour: 'numeric', hourCycle: 'h23' }).format(new Date()));
 
 // Buffer MEDICIONES_STAGING: lecturas crudas pendientes de procesar (se crean con la fecha de hoy).
 let idStaging = 1;
@@ -96,11 +97,11 @@ export async function listarHistorial() {
 }
 
 // Imita el trigger trg_ventana_mantenimiento (BEFORE INSERT/UPDATE/DELETE, sentencia):
-// bloquea cuando la hora está entre 4 y 6. MOCK_HORA_FORZADA permite mostrarlo en una demo.
+// bloquea de 04:00 a 05:59 (hora de Chile). MOCK_HORA_FORZADA permite mostrarlo en una demo.
 function ventanaDeMantenimiento() {
   const forzada = process.env.MOCK_HORA_FORZADA;
   const h = forzada !== undefined && forzada !== '' ? Number(forzada) : horaActual();
-  return h >= 4 && h <= 6;
+  return h >= 4 && h <= 5;
 }
 
 // Procesa las lecturas pendientes de un centro y fecha (equivale a sp_procesar_lecturas_masivas).
@@ -110,7 +111,7 @@ async function procesarCentro(centroId, fecha) {
   if (ventanaDeMantenimiento()) {
     return {
       totalProcesados: 0, codigoError: -20010,
-      mensaje: 'Ventana de mantenimiento: no se permiten operaciones sobre mediciones entre 04:00 y 06:00.',
+      mensaje: 'Ventana de mantenimiento: no se permiten operaciones sobre mediciones entre 04:00 y 05:59.',
     };
   }
   const nombre = await nombreCentro(centroId);

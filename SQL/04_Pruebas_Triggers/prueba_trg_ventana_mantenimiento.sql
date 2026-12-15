@@ -2,13 +2,13 @@ SET SERVEROUTPUT ON;
 SET DEFINE OFF;
 
 -- ================================================================================
--- PRUEBA DEL TRIGGER trg_ventana_mantenimiento (version con SYSDATE)
+-- PRUEBA DEL TRIGGER trg_ventana_mantenimiento (version con hora real de Chile)
 -- --------------------------------------------------------------------------------
 -- Objetivo : verificar que el trigger a nivel de sentencia bloquea INSERT, UPDATE
---            y DELETE sobre HISTORIAL_MEDICIONES durante la ventana 04:00 - 06:59.
+--            y DELETE sobre HISTORIAL_MEDICIONES durante la ventana 04:00 - 05:59 (hora de Chile).
 --
--- Importante: como el trigger lee SYSDATE, el bloqueo SOLO se observa si ejecutas
---             este script entre las 04:00 y las 06:59. Fuera de esa hora las tres
+-- Importante: como el trigger lee la hora real de Chile, el bloqueo SOLO se observa si ejecutas
+--             este script entre las 04:00 y las 05:59 (hora de Chile). Fuera de esa hora las tres
 --             operaciones PASAN (lo cual tambien demuestra que el trigger esta
 --             activo y no bloquea indebidamente).
 --
@@ -26,8 +26,8 @@ SELECT trigger_name,
 
 -- 1) Bloque de prueba: intenta las tres operaciones y reporta el resultado
 DECLARE
-    v_hora       NUMBER := TO_NUMBER(TO_CHAR(SYSDATE, 'HH24'));
-    v_en_ventana BOOLEAN := (v_hora BETWEEN 4 AND 6);
+    v_hora       NUMBER := TO_NUMBER(TO_CHAR(SYSTIMESTAMP AT TIME ZONE 'America/Santiago', 'HH24'));
+    v_en_ventana BOOLEAN := (v_hora BETWEEN 4 AND 5);
     v_med        NUMBER;
 
     e_mantenimiento EXCEPTION;
@@ -37,7 +37,7 @@ BEGIN
     DBMS_OUTPUT.PUT_LINE('PRUEBA TRG_VENTANA_MANTENIMIENTO');
     DBMS_OUTPUT.PUT_LINE('Fecha/Hora actual: ' || TO_CHAR(SYSDATE, 'DD/MM/YYYY HH24:MI:SS'));
     DBMS_OUTPUT.PUT_LINE('Hora (HH24)       : ' || v_hora);
-    DBMS_OUTPUT.PUT_LINE('En ventana 04-06? : ' || CASE WHEN v_en_ventana THEN 'SI' ELSE 'NO' END);
+    DBMS_OUTPUT.PUT_LINE('En ventana 04-05? : ' || CASE WHEN v_en_ventana THEN 'SI' ELSE 'NO' END);
     DBMS_OUTPUT.PUT_LINE('=====================================================');
 
     -- A) INSERT (usa la secuencia; se deshace con ROLLBACK al final)
@@ -84,7 +84,7 @@ BEGIN
         DBMS_OUTPUT.PUT_LINE('RESULTADO ESPERADO: las 3 operaciones deben quedar BLOQUEADAS.');
     ELSE
         DBMS_OUTPUT.PUT_LINE('RESULTADO ESPERADO: las 3 operaciones deben PASAR (no es la ventana).');
-        DBMS_OUTPUT.PUT_LINE('Para ver el bloqueo, ejecuta este script entre 04:00 y 06:59,');
+        DBMS_OUTPUT.PUT_LINE('Para ver el bloqueo, ejecuta este script entre 04:00 y 05:59 (hora de Chile),');
         DBMS_OUTPUT.PUT_LINE('o usa harness_determinista_trg_ventana.sql.');
     END IF;
     DBMS_OUTPUT.PUT_LINE('=====================================================');

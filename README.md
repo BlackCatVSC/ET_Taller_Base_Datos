@@ -43,7 +43,7 @@ Tras 3 contraseñas incorrectas la cuenta queda BLOQUEADA (reiniciar el backend 
 | Alertas | Oracle (`ALERTA`, trigger `trg_evaluar_lectura_sensor`) | `db/mock/alertas.js` |
 | Bitácora | **MongoDB** (colección `bitacora`, CRUD completo) | `db/mock/bitacora.js` |
 
-Para mostrar el trigger de la ventana de mantenimiento (04:00–06:59) sin esperar esa hora, iniciar el backend con
+Para mostrar el trigger de la ventana de mantenimiento (04:00–05:59, hora de Chile) sin esperar esa hora, iniciar el backend con
 `MOCK_HORA_FORZADA=5` (PowerShell: `$env:MOCK_HORA_FORZADA=5; npm run dev`).
 
 ## Para el equipo de BD
