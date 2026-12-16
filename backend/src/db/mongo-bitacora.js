@@ -1,8 +1,9 @@
 // Bitácora de incidentes en MongoDB (colección «bitacora»). Misma interfaz que ./mock/bitacora.js.
 // Cada documento guarda los campos comunes y en "detalles" solo los campos de su tipo de incidente
 // (esquema flexible: un ROTURA_RED y un TEMPORAL tienen detalles distintos en la misma colección).
-import { MongoClient, ObjectId } from 'mongodb';
+import { ObjectId } from 'mongodb';
 import { MONGO } from '../env.js';
+import { crearClienteMongo } from './mongo/cliente.js';
 
 const ORIGEN = 'MongoDB · colección «bitacora»';
 let cliente = null;
@@ -15,7 +16,7 @@ function errorVisible(mensaje, status = 503) {
 
 async function coleccion() {
   if (!MONGO.uri) throw errorVisible('La bitácora no está configurada: falta MONGODB_URI en backend/.env.');
-  if (!cliente) cliente = new MongoClient(MONGO.uri, { serverSelectionTimeoutMS: 8000 });
+  if (!cliente) cliente = crearClienteMongo();
   const col = cliente.db(MONGO.db).collection('bitacora');
   // Índices para los filtros y el orden que usa la pantalla (se crean una sola vez; si existen, no pasa nada).
   preparada ??= Promise.all([

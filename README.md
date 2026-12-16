@@ -73,3 +73,5 @@ cd backend; npm run sembrar:bitacora
 
 **3. backend/.env:** `USE_MOCK=false` y los datos de `ORACLE_*` y `MONGODB_*` (ver `backend/.env.example`).
 Si falta `MONGODB_URI`, la app funciona igual y solo la bitácora avisa que no está configurada.
+Si la conexión falla con `querySrv ECONNREFUSED` (Node no logra usar el DNS de Windows para la consulta SRV),
+agregar `MONGODB_DNS=8.8.8.8,1.1.1.1`.

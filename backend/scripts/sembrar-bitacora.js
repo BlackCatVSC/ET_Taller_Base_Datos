@@ -2,8 +2,8 @@
 // Uso (desde backend/):  npm run sembrar:bitacora
 // Los centros y tanques coinciden con los datos de prueba de Oracle (scripts_plsql_sigma_aqua.sql
 // y DataModeler_monitoreo.sql), para que la bitácora y el resto de la app hablen de lo mismo.
-import { MongoClient } from 'mongodb';
 import { MONGO } from '../src/env.js';
+import { crearClienteMongo } from '../src/db/mongo/cliente.js';
 
 if (!MONGO.uri) {
   console.error('Falta MONGODB_URI en backend/.env');
@@ -47,7 +47,7 @@ const incidentes = [
   },
 ];
 
-const cliente = new MongoClient(MONGO.uri, { serverSelectionTimeoutMS: 8000 });
+const cliente = crearClienteMongo();
 try {
   const col = cliente.db(MONGO.db).collection('bitacora');
   const existentes = await col.countDocuments();

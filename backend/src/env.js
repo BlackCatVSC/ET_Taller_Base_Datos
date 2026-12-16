@@ -25,4 +25,7 @@ export const ORACLE = {
 export const MONGO = {
   uri: process.env.MONGODB_URI ?? '',
   db: process.env.MONGODB_DB || 'sigma_aqua',
+  // Opcional: servidores DNS para resolver el registro SRV de "mongodb+srv://" (p. ej. 8.8.8.8,1.1.1.1).
+  // Útil cuando Node no logra usar el DNS del sistema (error "querySrv ECONNREFUSED").
+  dns: (process.env.MONGODB_DNS ?? '').split(',').map((s) => s.trim()).filter(Boolean),
 };
