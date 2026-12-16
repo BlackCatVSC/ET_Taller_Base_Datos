@@ -1,0 +1,11 @@
+-- Demo del trigger de bloqueo: muestra el estado de las cuentas.
+-- Uso (desde la raiz del proyecto):  sqlplus -S / as sysdba "@SQL/05_App/ver_bloqueo.sql"
+SET LINESIZE 100
+SET PAGESIZE 50
+ALTER SESSION SET CONTAINER = XEPDB1;
+COLUMN EMAIL_USU FORMAT A28
+COLUMN ESTADO_USU FORMAT A12
+SELECT EMAIL_USU, ESTADO_USU, INTENTOS_FALLIDOS_USU AS INTENTOS
+  FROM SIGMA_APP.USUARIO
+ ORDER BY ID_USUARIO;
+EXIT

@@ -167,6 +167,7 @@ export type CentroDetalle = CentroResumen & {
 export type Lote = {
   id: number; especie: string; fechaIngreso: string; cantidadInicial: number; cantidadActual: number;
   pesoPromedioG: number; estado: string; biomasaKg: number; mortalidadPct: number;
+  pesos: number[]; crecimientoPct: number | null; requiereAtencion: boolean;
 };
 export type ResultadoAuditoriaCentro = {
   origen: string; ejecutadoEn: string; centro: string; densidadKgM3: number; densidadMaxKgM3: number; estadoOperativo: string;

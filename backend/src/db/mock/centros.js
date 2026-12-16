@@ -62,9 +62,38 @@ const centros = [
 // Equivale a PKG_SIGMA_AQUA.fn_biomasa_lote: (peces actuales * peso g) / 1000 -> kg
 const biomasaKg = (l) => (l.cantidadActual * l.pesoPromedioG) / 1000;
 
+// Tabla MUESTREO simulada: pesos (g) de los últimos muestreos, del más antiguo al más reciente.
+// En Oracle es el VARRAY t_pesos_muestreo (máx. 5). El último coincide con el peso promedio actual.
+// Curva creciente: el punto de partida varía por lote para que no todos crezcan igual.
+const curvaNormal = (id) => {
+  const inicio = 0.72 + (id % 7) * 0.025;
+  return [0, 1, 2, 3, 4].map((i) => inicio + ((1 - inicio) * i) / 4);
+};
+const CURVAS_PARTICULARES = {
+  32: [1.02, 1.06, 1.08, 1.04, 1], // pierde peso: requiere atención
+  42: [1],                         // un solo muestreo: sin crecimiento calculable
+};
+function pesosDe(l) {
+  if (!l.pesoPromedioG) return [];
+  return (CURVAS_PARTICULARES[l.id] ?? curvaNormal(l.id)).map((f) => Math.round(l.pesoPromedioG * f));
+}
+
+// Equivale a PKG_SIGMA_AQUA.fn_crecimiento_lote: variación % entre el primer y el último peso.
+const crecimientoPct = (pesos) =>
+  pesos.length >= 2 && pesos[0] > 0 ? Number((((pesos.at(-1) - pesos[0]) / pesos[0]) * 100).toFixed(2)) : null;
+
+// Mismo umbral que sp_reporte_crecimiento (c_umbral_mortalidad).
+const UMBRAL_MORTALIDAD = 5;
+
 function enriquecerLote(l) {
   const mortalidad = l.cantidadInicial ? ((l.cantidadInicial - l.cantidadActual) / l.cantidadInicial) * 100 : 0;
-  return { ...l, biomasaKg: Math.round(biomasaKg(l)), mortalidadPct: Number(mortalidad.toFixed(1)) };
+  const pesos = pesosDe(l);
+  const crecimiento = crecimientoPct(pesos);
+  return {
+    ...l, biomasaKg: Math.round(biomasaKg(l)), mortalidadPct: Number(mortalidad.toFixed(1)),
+    pesos, crecimientoPct: crecimiento,
+    requiereAtencion: l.estado === 'ACTIVO' && (mortalidad > UMBRAL_MORTALIDAD || (crecimiento ?? 0) < 0),
+  };
 }
 
 // Equivale a PKG_SIGMA_AQUA.fn_densidad_centro: biomasa de lotes activos / volumen.
@@ -97,7 +126,7 @@ export async function detalleCentro(id) {
   const c = centros.find((x) => x.id === id);
   if (!c) return null;
   return {
-    origen: 'CENTRO_CULTIVO, LOTE + PKG_SIGMA_AQUA.fn_biomasa_lote / fn_densidad_centro',
+    origen: 'CENTRO_CULTIVO, LOTE + PKG_SIGMA_AQUA.fn_biomasa_lote / fn_densidad_centro / fn_crecimiento_lote',
     centro: {
       ...resumenCentro(c), ubicacion: c.ubicacion, volumenM3: c.volumenM3, tipoAgua: c.tipoAgua,
       profundidadM: c.profundidadM, fechaInicio: c.inicio,

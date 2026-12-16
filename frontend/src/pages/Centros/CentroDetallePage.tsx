@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ApiError, auditarCentro, getCentro,
@@ -20,6 +20,7 @@ export default function CentroDetallePage() {
   const [auditando, setAuditando] = useState(false);
   const [resultado, setResultado] = useState<ResultadoAuditoriaCentro | null>(null);
   const [errorAuditoria, setErrorAuditoria] = useState<string | null>(null);
+  const [loteAbierto, setLoteAbierto] = useState<number | null>(null);
 
   useEffect(() => {
     const n = Number(id);
@@ -109,6 +110,10 @@ export default function CentroDetallePage() {
 
       <section className="tarjeta" style={{ marginTop: 16 }}>
         <h3 className="detalle__h">Lotes del centro</h3>
+        <p className="lotes__ayuda">
+          Se marca <b>requiere atención</b> si la mortalidad supera el 5 % o el lote perdió peso entre muestreos.{' '}
+          <span className="origen">⚙ PKG_SIGMA_AQUA.fn_crecimiento_lote · RECORD + VARRAY</span>
+        </p>
         {lotes.length === 0 ? (
           <p style={{ color: 'var(--gris)' }}>Este centro no tiene lotes registrados.</p>
         ) : (
@@ -117,21 +122,46 @@ export default function CentroDetallePage() {
               <thead>
                 <tr>
                   <th>Lote</th><th>Especie</th><th>Ingreso</th><th>Peces actuales</th>
-                  <th>Peso prom. (g)</th><th>Biomasa (kg)</th><th>Mortalidad</th><th>Estado</th>
+                  <th>Peso prom. (g)</th><th>Crecimiento</th><th>Biomasa (kg)</th><th>Mortalidad</th><th>Estado</th>
                 </tr>
               </thead>
               <tbody>
                 {lotes.map((l) => (
-                  <tr key={l.id}>
-                    <td>#{l.id}</td>
-                    <td>{l.especie}</td>
-                    <td>{l.fechaIngreso}</td>
-                    <td>{nf.format(l.cantidadActual)}</td>
-                    <td>{nf.format(l.pesoPromedioG)}</td>
-                    <td>{nf.format(l.biomasaKg)}</td>
-                    <td className={l.mortalidadPct > 6 ? 'celda-alerta' : ''}>{l.mortalidadPct.toFixed(1)} %</td>
-                    <td><span className={`estado estado--${l.estado === 'ACTIVO' ? 'ok' : 'inactivo'}`}>{l.estado}</span></td>
-                  </tr>
+                  <Fragment key={l.id}>
+                    <tr className={l.requiereAtencion ? 'lote--atencion' : ''}>
+                      <td>#{l.id}</td>
+                      <td>{l.especie}</td>
+                      <td>{l.fechaIngreso}</td>
+                      <td>{nf.format(l.cantidadActual)}</td>
+                      <td>{nf.format(l.pesoPromedioG)}</td>
+                      <td>
+                        {l.pesos.length === 0 ? '—' : (
+                          <button
+                            className={`lote__crec ${(l.crecimientoPct ?? 0) < 0 ? 'celda-alerta' : ''}`}
+                            onClick={() => setLoteAbierto(loteAbierto === l.id ? null : l.id)}
+                            aria-expanded={loteAbierto === l.id}
+                          >
+                            {l.crecimientoPct === null ? 'Sin dato' : `${l.crecimientoPct > 0 ? '+' : ''}${l.crecimientoPct.toFixed(1)} %`}
+                            {' '}{loteAbierto === l.id ? '▴' : '▾'}
+                          </button>
+                        )}
+                      </td>
+                      <td>{nf.format(l.biomasaKg)}</td>
+                      <td className={l.mortalidadPct > 5 ? 'celda-alerta' : ''}>{l.mortalidadPct.toFixed(1)} %</td>
+                      <td>
+                        <span className={`estado estado--${l.estado === 'ACTIVO' ? 'ok' : 'inactivo'}`}>{l.estado}</span>
+                        {l.requiereAtencion && <span className="estado estado--advertencia lote__aviso">Requiere atención</span>}
+                      </td>
+                    </tr>
+                    {loteAbierto === l.id && (
+                      <tr>
+                        <td colSpan={9} className="lote__muestreos">
+                          <b>Últimos {l.pesos.length} muestreos (g):</b> {l.pesos.map((x) => nf.format(x)).join(' → ')}
+                          {l.pesos.length < 2 && ' · se necesitan al menos 2 para calcular el crecimiento'}
+                        </td>
+                      </tr>
+                    )}
+                  </Fragment>
                 ))}
               </tbody>
             </table>

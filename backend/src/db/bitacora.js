@@ -6,9 +6,9 @@
 //   eliminarIncidente(id)                           -> true | false               (deleteOne)
 // "id" llega validado como ObjectId (24 caracteres hexadecimales); "valor" ya viene validado y limpio
 // por src/bitacora/validacion.js, y el esquema por tipo está en src/bitacora/esquema.js.
-import { USE_MOCK } from '../env.js';
+import { USE_MOCK_BITACORA } from '../env.js';
 
-const modulo = USE_MOCK
+const modulo = USE_MOCK_BITACORA
   ? await import('./mock/bitacora.js')
   : await import('./mongo-bitacora.js');
 

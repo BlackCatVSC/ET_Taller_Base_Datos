@@ -13,6 +13,8 @@ if (existsSync(ruta)) {
 export const PORT = Number(process.env.PORT || 3001);
 export const JWT_SECRET = process.env.JWT_SECRET || 'clave-solo-desarrollo-no-usar-en-produccion';
 export const USE_MOCK = (process.env.USE_MOCK ?? 'true') !== 'false';
+// Permite usar MongoDB real con Oracle simulado (o al revés). Si no se define, sigue a USE_MOCK.
+export const USE_MOCK_BITACORA = process.env.USE_MOCK_BITACORA ? process.env.USE_MOCK_BITACORA !== 'false' : USE_MOCK;
 
 // Oracle (solo con USE_MOCK=false). Conexion en modo thin: no requiere Oracle Client.
 export const ORACLE = {

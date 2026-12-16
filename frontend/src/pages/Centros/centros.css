@@ -36,6 +36,12 @@
 .detalle__grande small { font-size: 0.9rem; font-weight: 400; color: var(--gris); }
 .detalle__nota { color: var(--texto); font-size: 0.92rem; }
 .celda-alerta { color: var(--naranjo-oscuro); font-weight: 700; }
+.lotes__ayuda { margin: -4px 0 12px; color: var(--gris); font-size: 0.88rem; }
+.lote--atencion td { background: #fff8ef; }
+.lote__crec { border: 0; background: none; padding: 0; cursor: pointer; font: inherit; font-weight: 600; color: var(--azul); white-space: nowrap; }
+.lote__crec.celda-alerta { color: var(--naranjo-oscuro); }
+.lote__aviso { margin-left: 6px; }
+.lote__muestreos { background: var(--azul-claro); color: var(--azul); font-size: 0.88rem; }
 
 /* Reutilizados del dashboard (tabla, estados, botón, mensajes) se declaran aquí para no depender de la página Dashboard */
 .tabla-scroll { overflow-x: auto; }

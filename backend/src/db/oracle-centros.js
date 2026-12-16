@@ -75,11 +75,29 @@ export async function detalleCentro(id) {
     { id },
   );
 
-  const conPorcentaje = lotes.map((l) => ({
-    ...l,
-    mortalidadPct: l.cantidadInicial ? Number(((l.mortalidad / l.cantidadInicial) * 100).toFixed(1)) : 0,
-    crecimientoPct: l.crecimientoPct == null ? null : Number(l.crecimientoPct.toFixed(2)),
-  }));
+  // Últimos 5 pesos por lote, en orden cronológico (mismo criterio que el VARRAY t_pesos_muestreo).
+  const muestreos = await consultar(
+    `SELECT "loteId", "peso"
+       FROM (SELECT m.ID_LOTE AS "loteId", m.PESO_PROMEDIO_MUES AS "peso", m.FECHA_MUES, m.ID_MUESTREO,
+                    ROW_NUMBER() OVER (PARTITION BY m.ID_LOTE ORDER BY m.FECHA_MUES DESC, m.ID_MUESTREO DESC) AS rn
+               FROM MUESTREO m
+               JOIN LOTE l ON l.ID_LOTE = m.ID_LOTE
+              WHERE l.ID_CENTRO = :id AND m.PESO_PROMEDIO_MUES IS NOT NULL)
+      WHERE rn <= 5
+      ORDER BY "loteId", FECHA_MUES, ID_MUESTREO`,
+    { id },
+  );
+
+  const conPorcentaje = lotes.map((l) => {
+    const mortalidadPct = l.cantidadInicial ? Number(((l.mortalidad / l.cantidadInicial) * 100).toFixed(1)) : 0;
+    const crecimientoPct = l.crecimientoPct == null ? null : Number(l.crecimientoPct.toFixed(2));
+    return {
+      ...l, mortalidadPct, crecimientoPct,
+      pesos: muestreos.filter((m) => m.loteId === l.id).map((m) => m.peso),
+      // Mismo umbral que sp_reporte_crecimiento.
+      requiereAtencion: l.estado === 'ACTIVO' && (mortalidadPct > 5 || (crecimientoPct ?? 0) < 0),
+    };
+  });
 
   return {
     origen: 'CENTRO_CULTIVO, LOTE + PKG_SIGMA_AQUA.fn_biomasa_lote / fn_densidad_centro / fn_crecimiento_lote',
