@@ -57,6 +57,8 @@ export default function CentrosPage() {
           <option value="OK">OK</option>
           <option value="ADVERTENCIA">Advertencia</option>
           <option value="SOBREDENSIDAD">Sobredensidad</option>
+          <option value="RESTRINGIDA">Zona restringida</option>
+          <option value="SIN VOLUMEN">Sin volumen</option>
           <option value="INACTIVO">Inactivo</option>
         </select>
         <span className="centros__conteo">{filtrados.length} de {centros.length}</span>
@@ -72,7 +74,7 @@ export default function CentrosPage() {
               <button key={c.id} className="tarjeta centro" onClick={() => navegar(`/centros/${c.id}`)}>
                 <div className="centro__arriba">
                   <strong>{c.nombre}</strong>
-                  <span className={`estado estado--${c.estadoOperativo.toLowerCase()}`}>{c.estadoOperativo}</span>
+                  <span className={`estado estado--${c.estadoOperativo.toLowerCase().replace(/\s+/g, '-')}`}>{c.estadoOperativo}</span>
                 </div>
                 <small>{c.zona} · {c.region}</small>
                 <div className="centro__datos">

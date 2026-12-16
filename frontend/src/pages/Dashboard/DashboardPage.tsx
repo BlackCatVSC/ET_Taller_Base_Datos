@@ -153,7 +153,7 @@ export default function DashboardPage() {
                   <td>{c.zona}</td>
                   <td>{c.lotes}</td>
                   <td>{c.densidad.toFixed(1)}</td>
-                  <td><span className={`estado estado--${c.estado.toLowerCase()}`}>{c.estado}</span></td>
+                  <td><span className={`estado estado--${c.estado.toLowerCase().replace(/\s+/g, '-')}`}>{c.estado}</span></td>
                 </tr>
               ))}
             </tbody>

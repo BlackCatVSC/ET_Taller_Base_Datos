@@ -8,6 +8,7 @@ import { useAuth } from '../../AuthContext';
 import './centros.css';
 
 const nf = new Intl.NumberFormat('es-CL');
+const SIN_DATO = '—'; // campo sin valor en la base (NULL)
 
 export default function CentroDetallePage() {
   const { id } = useParams();
@@ -54,12 +55,12 @@ export default function CentroDetallePage() {
   const { centro: c, lotes } = datos;
   const pct = Math.min(100, (c.densidadKgM3 / c.densidadMaxKgM3) * 100);
   const ficha: [string, string][] = [
-    ['Ubicación', c.ubicacion],
-    ['Zona sanitaria', `${c.zona} (${c.region})`],
-    ['Volumen', `${nf.format(c.volumenM3)} m³`],
-    ['Profundidad', `${c.profundidadM} m`],
-    ['Tipo de agua', c.tipoAgua],
-    ['En operación desde', c.fechaInicio],
+    ['Ubicación', c.ubicacion ?? SIN_DATO],
+    ['Zona sanitaria', c.region ? `${c.zona} (${c.region})` : c.zona],
+    ['Volumen', c.volumenM3 == null ? SIN_DATO : `${nf.format(c.volumenM3)} m³`],
+    ['Profundidad', c.profundidadM == null ? SIN_DATO : `${c.profundidadM} m`],
+    ['Tipo de agua', c.tipoAgua ?? SIN_DATO],
+    ['En operación desde', c.fechaInicio ?? SIN_DATO],
   ];
 
   return (
@@ -68,7 +69,7 @@ export default function CentroDetallePage() {
 
       <div className="centros__cab" style={{ marginTop: 8 }}>
         <h1 className="pagina__titulo" style={{ margin: 0 }}>{c.nombre}</h1>
-        <span className={`estado estado--${c.estadoOperativo.toLowerCase()}`}>{c.estadoOperativo}</span>
+        <span className={`estado estado--${c.estadoOperativo.toLowerCase().replace(/\s+/g, '-')}`}>{c.estadoOperativo}</span>
         <span style={{ flex: 1 }} />
         {esAdmin && (
           <button className="boton-naranjo" onClick={() => void auditar()} disabled={auditando}>

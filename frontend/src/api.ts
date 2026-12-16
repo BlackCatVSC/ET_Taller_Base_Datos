@@ -162,7 +162,7 @@ export type CentroResumen = {
   lotesActivos: number; densidadKgM3: number; densidadMaxKgM3: number; estadoOperativo: string;
 };
 export type CentroDetalle = CentroResumen & {
-  ubicacion: string; volumenM3: number; tipoAgua: string; profundidadM: number; fechaInicio: string; biomasaTotalKg: number;
+  ubicacion: string | null; volumenM3: number | null; tipoAgua: string | null; profundidadM: number | null; fechaInicio: string | null; biomasaTotalKg: number;
 };
 export type Lote = {
   id: number; especie: string; fechaIngreso: string; cantidadInicial: number; cantidadActual: number;

@@ -46,6 +46,8 @@
 .estado--ok { background: var(--azul-claro); color: var(--azul); }
 .estado--advertencia { background: #fde3c4; color: #8a4b00; }
 .estado--sobredensidad { background: var(--naranjo); color: var(--blanco); }
+.estado--restringida { background: #fbd5d0; color: #9b1c0f; }
+.estado--sin-volumen { background: #e7ebf0; color: #9b1c0f; }
 .estado--inactivo { background: #e7ebf0; color: var(--gris); }
 .origen {
   display: inline-block; font-size: 0.72rem; color: var(--gris); background: #f1f5fa;

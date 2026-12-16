@@ -23,9 +23,12 @@ const SQL_CENTROS = `
     FROM CENTRO_CULTIVO c
     LEFT JOIN ZONA_SANITARIA z ON z.ID_ZONA = c.ID_ZONA`;
 
-// Mismo criterio que el mock: sobre el máximo = SOBREDENSIDAD, sobre el 90 % = ADVERTENCIA.
+// Mismo criterio que el mock (sobre el máximo = SOBREDENSIDAD, sobre el 90 % = ADVERTENCIA), más los dos
+// casos que sp_auditar_centro también rechaza: volumen 0 (ZERO_DIVIDE) y zona no operativa (RN-002).
 function estadoOperativo(c, densidad) {
   if (c.estado !== 'ACTIVO') return 'INACTIVO';
+  if (!c.volumenM3) return 'SIN VOLUMEN';
+  if (c.estadoZona !== 'OPERATIVA') return 'RESTRINGIDA';
   if (densidad > c.densidadMaxKgM3) return 'SOBREDENSIDAD';
   if (densidad > c.densidadMaxKgM3 * 0.9) return 'ADVERTENCIA';
   return 'OK';
