@@ -24,5 +24,7 @@ app.use('/api/bitacora', bitacoraRouter);
 // eslint-disable-next-line no-unused-vars
 app.use((err, _req, res, _next) => {
   console.error(err);
+  // Errores preparados para el usuario (p. ej. «falta MONGODB_URI») se muestran tal cual.
+  if (err.visible) return res.status(err.status ?? 500).json({ error: err.message });
   res.status(500).json({ error: 'Error interno del servidor.' });
 });
